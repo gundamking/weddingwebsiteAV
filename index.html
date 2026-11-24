@@ -1800,8 +1800,10 @@ function Clothing() {
       womenImg:'uploads/Inspo/women%20snatekam%20brunch%20outfit%20inspo.jpg' },
     { day:'December 12 · Varmala & Saat Pheras (Sunset)', bg:'linear-gradient(135deg,#fff4e0,#ffe8e8)',
       vibe:'Timeless elegance in refined traditional or formal attire.',
+      note:'Kindly avoid shades of orange and sage green.',
+      avoid:['#e07830','#9caf88'],
       men:['Sherwani in jewel tones','Silk kurta with embroidery','Bandhgala / Indo-western fusion'],
-      menColors:['#7c4d9e','#c8913a','#e07830'],
+      menColors:['#7c4d9e','#c8913a','#2c5f8a'],
       menImg:'uploads/Inspo/men%20ceremony%20inspo%20outfit.jpg',
       women:['Silk lehenga choli','Banarasi or Kanjeevaram saree','Heavily embellished elegance'],
       womenColors:['#d4648c','#c8913a','#7c4d9e'],
@@ -1822,7 +1824,14 @@ function Clothing() {
                   <div style={{fontSize:'0.72rem',letterSpacing:'0.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:500}}>{ev.day}</div>
                   {ev.vibe && <div style={{fontFamily:"'Cormorant Garamond',serif",fontStyle:'italic',fontSize:'1.05rem',color:'var(--primary-deep)',marginTop:'0.3rem'}}>{ev.vibe}</div>}
                 </div>
-                {ev.note && <div style={{fontSize:'0.78rem',color:'var(--rose)',fontStyle:'italic'}}>⚠ {ev.note}</div>}
+                {ev.note && (
+                  <div style={{fontSize:'0.78rem',color:'var(--rose)',fontStyle:'italic',display:'flex',alignItems:'center',gap:'0.4rem'}}>
+                    <span>⚠ {ev.note}</span>
+                    {ev.avoid && ev.avoid.map((c,k)=>(
+                      <span key={k} title="Color to avoid" style={{width:14,height:14,borderRadius:'50%',background:c,border:'1px solid rgba(0,0,0,0.15)',flexShrink:0}}/>
+                    ))}
+                  </div>
+                )}
               </div>
               <div className="attire-grid">
                 {[{label:'👔 Men',items:ev.men,colors:ev.menColors,img:ev.menImg},{label:'👗 Women',items:ev.women,colors:ev.womenColors,img:ev.womenImg}].map((col,j)=>(
@@ -1852,7 +1861,7 @@ function FAQ() {
   const [open, setOpen] = useState(null);
   const faqs = [
     {q:'Are accommodations provided?', a:'Yes! All accommodations for wedding guests are provided by us at Oleander Farms. You do not need to book a hotel. Room details will be shared by our planner closer to the date.'},
-    {q:'What should I wear?', a:'Check the Attire Guide section for full details! In short: bright festive Indian attire for Day 1 events — lehengas, salwar kameez, sherwanis, or colorful western wear are all welcome! Day 2 (Varmala & Saat Pheras): Traditional Indian attire preferred — sarees, lehengas, sherwanis.'},
+    {q:'What should I wear?', a:'Check the Attire Guide section for full details! In short: bright festive Indian attire for Day 1 events — lehengas, salwar kameez, sherwanis, or colorful western wear are all welcome! Day 2 (Varmala & Saat Pheras): Traditional Indian attire preferred — sarees, lehengas, sherwanis. For the wedding ceremony, kindly avoid shades of orange and sage green.'},
     {q:'Will both days be outdoors?', a:'The events will make the most of Oleander Farms\' stunning natural setting in Karjat. Parts of both days will be outdoors, so we recommend comfortable footwear for the lawns and light layers for the cool December evenings.'},
     {q:'Is there a registry?', a:'No registry, no gifts — your presence is truly the only gift we need. Just come and celebrate with us!'},
     {q:'Can I take photos?', a:'Please enjoy taking photos throughout the celebrations! We do ask that during the sacred ceremony moments, you put phones away and be fully present with us.'},
